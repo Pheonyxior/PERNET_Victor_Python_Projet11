@@ -1,4 +1,7 @@
 bin
+Scripts
+CACHEDIR.TAG
+pyvenv.cfg
 include
 lib
 .Python
