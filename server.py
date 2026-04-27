@@ -17,6 +17,8 @@ def loadCompetitions():
 app = Flask(__name__)
 app.secret_key = 'something_special'
 
+print(app)
+
 competitions = loadCompetitions()
 clubs = loadClubs()
 
@@ -26,9 +28,16 @@ def index():
 
 @app.route('/showSummary',methods=['POST'])
 def showSummary():
-    club = [club for club in clubs if club['email'] == request.form['email']][0]
-    return render_template('welcome.html',club=club,competitions=competitions)
-
+    # Si l'email n'existe pas dans la liste de clubs la liste
+    # retourné est vide est provoque une erreur quand on essaie 
+    # d'accéder à la première valeur avec [0]
+    test = [club for club in clubs if club['email'] == request.form['email']]
+    if len(test) > 0:
+        club = test[0]
+        return render_template('welcome.html',club=club,competitions=competitions)
+    else:
+        print("Error: invalid email")
+        return index()
 
 @app.route('/book/<competition>/<club>')
 def book(competition,club):
