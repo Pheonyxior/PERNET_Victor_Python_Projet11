@@ -66,7 +66,10 @@ def purchasePlaces():
     competition = [c for c in competitions if c['name'] == request.form['competition']][0]
     club = [c for c in clubs if c['name'] == request.form['club']][0]
     placesRequired = int(request.form['places'])
-    if placesRequired > 12:
+    if int(club['points']) < placesRequired:
+        print("Canno't reserve more places than you have points")
+        return render_template('booking.html',club=club,competition=competition)
+    elif placesRequired > 12:
         print("It is not allowed to reserve more than 12 places.")
         return render_template('booking.html',club=club,competition=competition)
     
