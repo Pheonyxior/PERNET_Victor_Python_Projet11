@@ -65,10 +65,11 @@ def book(competition,club):
 def purchasePlaces():
     competition = [c for c in competitions if c['name'] == request.form['competition']][0]
     club = [c for c in clubs if c['name'] == request.form['club']][0]
-    print("POINTS ", club['points'])
-    # 1
-    placesRequired = int(request.form['places']) 
-    # 12
+    placesRequired = int(request.form['places'])
+    if placesRequired > 12:
+        print("It is not allowed to reserve more than 12 places.")
+        return render_template('booking.html',club=club,competition=competition)
+    
     competition['numberOfPlaces'] = int(competition['numberOfPlaces'])-placesRequired
     club['points'] = int(club['points']) - placesRequired
     flash('Great-booking complete!')
