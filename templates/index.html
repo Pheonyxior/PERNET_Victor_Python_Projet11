@@ -12,5 +12,32 @@
         <input type="email" name="email" id=""/>
         <button type="submit">Enter</button>
     </form>
+
+    <table>
+        <caption>
+            Formation développeur·euse front-end 2021
+        </caption>
+        <thead>
+            <tr>
+            <th scope="col">Nom</th>
+            <th scope="col">Principal intérêt</th>
+            <th scope="col">Âge</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for club in clubs %}
+                <tr>
+                    <th scope="row"> {{ club['name'] }} </th>
+                    <td>Tables HTML</td>
+                    <td>22</td>
+                </tr>
+            {% endfor %}
+        <tfoot>
+            <tr>
+            <th scope="row" colspan="2">Âge moyen</th>
+            <td>33</td>
+            </tr>
+        </tfoot>
+    </table>
 </body>
 </html>
