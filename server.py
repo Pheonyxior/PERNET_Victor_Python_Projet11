@@ -1,4 +1,7 @@
 import json
+from datetime import datetime
+import _strptime
+
 from flask import Flask,render_template,request,redirect,flash,url_for
 
 
@@ -43,7 +46,15 @@ def showSummary():
 def book(competition,club):
     foundClub = [c for c in clubs if c['name'] == club][0]
     foundCompetition = [c for c in competitions if c['name'] == competition][0]
+    if foundCompetition:
+        comp_date = foundCompetition['date']
+        converted = datetime.strptime(comp_date, '%Y-%m-%d %H:%M:%S')
+        if datetime.now() > converted :
+            flash("This competition has already taken place.")
+            return render_template('welcome.html',club=foundClub,competitions=competitions)
+    
     if foundClub and foundCompetition:
+        print("foundClub and foundCompetition:")
         return render_template('booking.html',club=foundClub,competition=foundCompetition)
     else:
         flash("Something went wrong-please try again")
